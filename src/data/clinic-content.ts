@@ -120,6 +120,39 @@ export const patientResults: PatientResult[] = [
   },
 ];
 
+export const googleReviews = [
+  {
+    name: "Nikhil Singh",
+    date: "a week ago",
+    text: "Dr upadhyay clinic se dawa chal rahai hai mera course complete hua hai aaj mera bal pahle bahut jhad rahe the treatment start kiye hai bal sahi hogya hai mera dhanyawad sir",
+  },
+  {
+    name: "Paramhans Chaurasiya",
+    date: "a week ago",
+    text: "Dr upadhyay ka dawa acha result deta hai bahut acha hai medicine unke waha ka shoot bhi karta hai acha thank you sir apki medicine se bal sahi hogye hai mere",
+  },
+  {
+    name: "Akash Patel",
+    date: "a week ago",
+    text: "Dr upadhyay se dawa 6 mahina use Kiya hu mai pahle bal bahut jhad rahe the jabse dawa lena suru kiya hu bal ache hogye hai mere",
+  },
+  {
+    name: "Shivam Gupta",
+    date: "4 months ago",
+    text: "Dr upadhyay clinic se treatment chal raha hai 5 mahine se pahle bal bahut jhadta tha kafi hair thinning hogya tha jabse treatment start Kiya hu bahut acha result Mila hai mujhe bal ab pahle se acha hai mera 🙏",
+  },
+  {
+    name: "Santosh Singh",
+    date: "4 months ago",
+    text: "Dr. Upadhyay Hair Clinic ka experience really amazing raha. Doctor bahut knowledgeable hain aur patients ki problem ko patiently samajhte hain. Staff bhi bahut friendly, polite aur cooperative hai.",
+  },
+  {
+    name: "Anant Nandan",
+    date: "4 months ago",
+    text: "Dr Upadhyay clinic me Mera experience bahut positive raha. Treatment ke baad hair fall mein noticeable difference mila. Proper guidance aur regular follow-up bhi milta hai",
+  },
+] as const;
+
 export const reviewMentions = [
   "A clear reduction in hair fall",
   "Early regrowth at around three months",

@@ -1,9 +1,10 @@
-import { Clock, MessageCircle, Phone, Star } from "lucide-react";
+import { Clock, MessageCircle, Phone } from "lucide-react";
 
 import { AutoMuteVideo } from "@/components/site/AutoMuteVideo";
 import { BookingForm } from "@/components/site/BookingForm";
 import { Eyebrow } from "@/components/site/Eyebrow";
 import { Footer } from "@/components/site/Footer";
+import { GoogleReviews } from "@/components/site/GoogleReviews";
 import { ResultsShowcase } from "@/components/site/ResultsShowcase";
 import { VisitSection } from "@/components/site/VisitSection";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,6 @@ import {
   faqItems,
   navItems,
   patientResults,
-  reviewMentions,
 } from "@/data/clinic-content";
 import { clinic } from "@/lib/clinic";
 
@@ -92,22 +92,6 @@ export default function Index() {
                 </a>
               </Button>
             </div>
-            <a
-              href="#reviews"
-              className="mt-7 inline-flex items-center gap-2.5 text-sm text-muted-foreground sm:mt-10 sm:gap-3"
-            >
-              <span className="flex shrink-0 text-star" aria-hidden>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="size-4 fill-current" />
-                ))}
-              </span>
-              <span>
-                <strong className="font-semibold text-foreground">
-                  {clinic.rating}
-                </strong>{" "}
-                from {clinic.reviewCount} Google reviews
-              </span>
-            </a>
           </div>
           <div className="relative order-1 mx-auto w-full max-w-sm md:order-2 md:max-w-none">
             <div className="absolute -inset-x-2.5 -bottom-2.5 top-8 rounded-3xl bg-secondary sm:-inset-x-4 sm:-bottom-4 sm:top-10" />
@@ -246,46 +230,7 @@ export default function Index() {
           </div>
         </section>
 
-        {/* Reviews */}
-        <section id="reviews" className="bg-secondary">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:gap-12 sm:px-8 sm:py-20 md:grid-cols-[0.8fr_1.2fr] md:py-24">
-            <div>
-              <p className="font-display text-6xl font-bold leading-none text-brand-deep sm:text-7xl lg:text-8xl">
-                {clinic.rating}
-              </p>
-              <div className="mt-3 flex text-star sm:mt-4" aria-hidden>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="size-5 fill-current" />
-                ))}
-              </div>
-              <p className="mt-2.5 text-sm text-secondary-foreground sm:mt-3 sm:text-base">
-                out of 5, from {clinic.reviewCount} reviews on Google
-              </p>
-            </div>
-            <div className="min-w-0">
-              <Eyebrow>What patients mention</Eyebrow>
-              <ul className="mt-5 grid gap-3.5 sm:mt-6 sm:gap-4">
-                {reviewMentions.map((m) => (
-                  <li
-                    key={m}
-                    className="border-b border-primary/15 pb-3.5 font-display text-lg font-semibold text-secondary-foreground sm:pb-4 sm:text-2xl"
-                  >
-                    {m}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                asChild
-                variant="link"
-                className="mt-5 h-auto p-0 text-sm sm:mt-6 sm:text-base"
-              >
-                <a href={clinic.mapsHref} target="_blank" rel="noreferrer">
-                  Read the reviews on Google
-                </a>
-              </Button>
-            </div>
-          </div>
-        </section>
+        <GoogleReviews />
 
         {/* Book */}
         <section
